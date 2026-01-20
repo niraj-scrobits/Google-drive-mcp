@@ -1,0 +1,133 @@
+{
+  "summary": {
+    "total": 7,
+    "passed": 5,
+    "failed": 2,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "test": "list_all_folders",
+      "status": "PASSED",
+      "details": "Retrieved 1581 folders",
+      "data": {
+        "folder_count": 1581,
+        "sample": [
+          {
+            "id": "1LUGakmx70tpuIQ_oAVbtJljUmhYorBen",
+            "name": "Downloads"
+          },
+          {
+            "id": "1umUDLyqewxJTv0SMLkyP2MVli7MjtrmJ",
+            "name": "My Mac"
+          },
+          {
+            "id": "1IRgf0A0P5HtUAboUdRPUrxWooluM9aYT",
+            "name": "Saved from Chrome"
+          }
+        ]
+      },
+      "timestamp": "2026-01-20T20:21:58.267189"
+    },
+    {
+      "test": "list_files_in_folder",
+      "status": "PASSED",
+      "details": "Retrieved 24 files from Downloads",
+      "data": {
+        "folder_id": "1LUGakmx70tpuIQ_oAVbtJljUmhYorBen",
+        "file_count": 24,
+        "sample": [
+          {
+            "id": "10WeFLwkjz6I4rq4Zi3wEBXH1he6VgvbE",
+            "name": "se_marksheet.pdf",
+            "viewLink": null,
+            "downloadLink": null
+          },
+          {
+            "id": "1Jj4jIelgRog5AKqFPRY7LysEhFHje3ew",
+            "name": "complete_marksheet.pdf",
+            "viewLink": null,
+            "downloadLink": null
+          },
+          {
+            "id": "1m0JJqE8V_izp9zlV7AANRFI1u-4F7pB7",
+            "name": "EG ACC REOPRT 2.xls",
+            "viewLink": null,
+            "downloadLink": null
+          }
+        ]
+      },
+      "timestamp": "2026-01-20T20:21:58.725148"
+    },
+    {
+      "test": "read_file_content",
+      "status": "PASSED",
+      "details": "Read 0 characters from se_marksheet.pdf",
+      "data": {
+        "file_id": "10WeFLwkjz6I4rq4Zi3wEBXH1he6VgvbE",
+        "mime_type": "application/pdf",
+        "content_length": 0,
+        "truncated": false
+      },
+      "timestamp": "2026-01-20T20:22:02.839783"
+    },
+    {
+      "test": "get_file_download_link",
+      "status": "PASSED",
+      "details": "Retrieved links for se_marksheet.pdf",
+      "data": {
+        "file_id": "10WeFLwkjz6I4rq4Zi3wEBXH1he6VgvbE",
+        "web_view_link": "https://drive.google.com/file/d/10WeFLwkjz6I4rq4Zi3wEBXH1he6VgvbE/view?usp=drivesdk",
+        "download_link": "https://drive.google.com/uc?id=10WeFLwkjz6I4rq4Zi3wEBXH1he6VgvbE&export=download"
+      },
+      "timestamp": "2026-01-20T20:22:03.288916"
+    },
+    {
+      "test": "semantic_search_folders",
+      "status": "FAILED",
+      "details": "Semantic search not available. Please configure GEMINI_API_KEY and run indexing.",
+      "data": null,
+      "timestamp": "2026-01-20T20:22:03.549457"
+    },
+    {
+      "test": "semantic_drive_query",
+      "status": "FAILED",
+      "details": "Semantic search not available. Please configure PINECONE_API_KEY, GEMINI_API_KEY and run indexing.",
+      "data": null,
+      "timestamp": "2026-01-20T20:22:03.549476"
+    },
+    {
+      "test": "natural_language_mapping",
+      "status": "PASSED",
+      "details": "Documented query-to-tool mappings",
+      "data": [
+        {
+          "query": "What folders do I have?",
+          "tool": "list_all_folders",
+          "description": "Lists all available folders in Google Drive"
+        },
+        {
+          "query": "Find files in my Documents folder",
+          "tool": "list_files_in_folder",
+          "description": "Lists files in a specific folder (requires folder ID)"
+        },
+        {
+          "query": "Read the content of [specific file]",
+          "tool": "read_file_content",
+          "description": "Reads and returns file content (requires file ID)"
+        },
+        {
+          "query": "Give me a download link for [file]",
+          "tool": "get_file_download_link",
+          "description": "Returns web view and download links"
+        },
+        {
+          "query": "Find documents about machine learning",
+          "tool": "semantic_drive_query (if configured)",
+          "description": "Searches across Drive using natural language"
+        }
+      ],
+      "timestamp": "2026-01-20T20:22:03.549532"
+    }
+  ]
+}
